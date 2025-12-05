@@ -40,8 +40,8 @@ export function AboutSection({ y1, y2 }: AboutSectionProps) {
             viewport={{ once: true }}
             className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground leading-relaxed"
           >
-            Specializing in innovative web solutions that merge stunning design with
-            powerful AI capabilities. From e-commerce platforms to intelligent content systems.
+            Passionate about creating exceptional digital experiences that combine beautiful design with
+            robust functionality. Specializing in modern web technologies and user-centered solutions.
           </motion.p>
         </motion.div>
       </div>
