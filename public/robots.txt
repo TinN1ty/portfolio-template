@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Block access to sensitive files
+Disallow: /src/
+Disallow: /node_modules/
+Disallow: /.env
+Disallow: /.git/
+
+# Allow access to static assets
+Allow: /assets/
+Allow: /favicon.ico
+
+# Sitemap
+Sitemap: https://nasreddine-t.site/sitemap.xml

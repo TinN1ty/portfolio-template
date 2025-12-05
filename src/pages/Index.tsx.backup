@@ -1,0 +1,375 @@
+﻿import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { useRef } from 'react';
+import Header from '@/components/Header';
+import { HeroSection, AboutSection, ProjectsSection, ContactSection } from '@/sections';
+
+const Index = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
+  const heroOpacity = useTransform(smoothProgress, [0, 0.2], [1, 0]);
+  const heroY = useTransform(smoothProgress, [0, 0.2], [0, -100]);
+  const heroScale = useTransform(smoothProgress, [0, 0.2], [1, 0.95]);
+
+  // Parallax effects
+  const y1 = useTransform(smoothProgress, [0, 1], [0, 300]);
+  const y2 = useTransform(smoothProgress, [0, 1], [0, -300]);
+  const rotate = useTransform(smoothProgress, [0, 1], [0, 360]);
+
+  const projects = [
+    {
+      title: "AI Finance Article Generator",
+      description: "Fully automated system generating high-quality financial and economic content using advanced AI with strict logic validation. Produces SEO-optimized articles with market data integration.",
+      technologies: ["Python", "GPT-4", "NLP", "Data Analytics"],
+      gradient: "linear-gradient(135deg, #ff00e5 0%, #00d9ff 100%)",
+      url: "https://aimarketdaily.com",
+      featured: true,
+      image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=600&fit=crop&crop=center"
+    },
+    {
+      title: "VTC Car Rental System",
+      description: "Professional car rental platform for VTC drivers featuring fleet management, booking system, and driver verification. Streamlines operations for both fleet owners and drivers.",
+      technologies: ["Next.js", "PostgreSQL", "Tailwind", "API Integration"],
+      gradient: "linear-gradient(135deg, #b300ff 0%, #ff00e5 100%)",
+      github: "demo",
+      image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=600&fit=crop&crop=center"
+    },
+    {
+      title: "Industrial Machinery Portal",
+      description: "Enterprise-grade platform showcasing industrial equipment with detailed specifications, virtual tours, and quote generation. Connects manufacturers with businesses globally.",
+      technologies: ["React", "TypeScript", "3D Visualization", "CMS"],
+      gradient: "linear-gradient(135deg, #00d9ff 0%, #00ff88 100%)",
+      github: "https://github.com/TinN1ty/Master-Machine",
+      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop&crop=center"
+    },
+    {
+      title: "E-Commerce Platform",
+      description: "A full-featured online shopping experience with secure payments, inventory management, and real-time order tracking. Built with modern technologies to ensure seamless user experience.",
+      technologies: ["React", "Node.js", "UPS api", "Netlify", "supabase","affiliate marketing"],
+      gradient: "linear-gradient(135deg, #00d9ff 0%, #b300ff 100%)",
+      url: "https://rhinoceros-nutrition.com",
+      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop&crop=center"
+    }
+  ];
+
+  const handleViewProject = (project: any, index: number) => {
+    // This will be handled by the ProjectCard component's existing modal logic
+    // For now, we'll trigger a click on the appropriate project card
+    const projectCards = document.querySelectorAll('[data-project-index]');
+    const targetCard = Array.from(projectCards).find(card =>
+      card.getAttribute('data-project-index') === index.toString()
+    );
+    if (targetCard) {
+      const viewButton = targetCard.querySelector('button:last-child') as HTMLButtonElement;
+      if (viewButton) {
+        viewButton.click();
+      }
+    }
+  };
+
+  return (
+    <div ref={containerRef} className="min-h-screen bg-background">
+      <Header />
+
+      {/* Hero Section */}
+      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 md:pt-20 px-4">
+        {/* Minimal grid background */}
+        <div className="absolute inset-0 grid-pattern opacity-20" />
+        
+        {/* Animated radial glow */}
+        <motion.div 
+          style={{ scale: useTransform(smoothProgress, [0, 0.5], [1, 1.5]) }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full blur-3xl"
+        >
+          <div className="w-full h-full bg-gradient-to-r from-primary/20 to-secondary/20 animate-pulse" />
+        </motion.div>
+
+        <motion.div
+          style={{ opacity: heroOpacity, y: heroY, scale: heroScale }}
+          className="container mx-auto relative z-10"
+        >
+          <div className="max-w-5xl mx-auto text-center space-y-6 md:space-y-8">
+            <motion.div className="space-y-2 md:space-y-4 relative">
+              {/* Handwritten intro with arrow */}
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className="absolute -top-8 md:-top-12 left-4 md:left-8 lg:left-16 xl:left-24 flex items-end gap-1"
+              >
+                <span className="font-handwriting text-xl sm:text-2xl md:text-3xl lg:text-4xl text-neon-orange whitespace-nowrap">
+                  Hi I'm Nasreddine T
+                </span>
+                {/* Curved arrow SVG */}
+                <svg 
+                  className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 text-neon-orange -mb-2 md:-mb-4"
+                  viewBox="0 0 100 100" 
+                  fill="none"
+                >
+                  <motion.path
+                    d="M10 20 Q 30 80, 70 60 Q 90 50, 85 85"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    fill="none"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 1, delay: 0.8 }}
+                  />
+                  <motion.path
+                    d="M75 75 L 85 85 L 95 75"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.3, delay: 1.8 }}
+                  />
+                </svg>
+              </motion.div>
+
+              <motion.h1 
+                className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-tight tracking-tight pt-8 md:pt-12"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1 }}
+              >
+                <AnimatedText text="Web Developer" stagger className="text-gradient glow-text" />
+              </motion.h1>
+
+              <motion.h2
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-light"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 1 }}
+              >
+                <AnimatedText delay={1.2} className="text-gradient-green glow-text-green">
+                  & Designer
+                </AnimatedText>
+              </motion.h2>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.8 }}
+              className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed px-4"
+            >
+              <AnimatedText delay={2}>
+                Crafting futuristic digital experiences with AI-powered innovation
+              </AnimatedText>
+            </motion.p>
+
+            <motion.div
+              className="pt-4 md:pt-8"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 2.2 }}
+            >
+              <div className="inline-flex items-center gap-2 px-4 md:px-6 py-2 md:py-3 glass-panel rounded-full">
+                <motion.div 
+                  className="w-2 h-2 bg-neon-green rounded-full"
+                  animate={{ 
+                    scale: [1, 1.5, 1],
+                    opacity: [1, 0.5, 1]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                />
+                <span className="text-xs md:text-sm text-muted-foreground">Available for freelance</span>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Floating geometric shapes with parallax - hidden on mobile */}
+        <motion.div
+          style={{ y: y1, rotate }}
+          className="absolute top-1/4 right-1/4 w-16 md:w-32 h-16 md:h-32 border-2 border-primary/30 rounded-lg pointer-events-none sm:block"
+        />
+        <motion.div
+          style={{ y: y2 }}
+          className="absolute bottom-1/4 left-1/4 w-12 md:w-24 h-12 md:h-24 border-2 border-secondary/30 rounded-full pointer-events-none sm:block"
+        />
+        <motion.div
+          style={{ y: y1 }}
+          className="absolute top-1/3 left-1/3 w-8 md:w-16 h-8 md:h-16 border-2 border-neon-green/30 pointer-events-none sm:block"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        />
+
+        {/* Minimal scroll indicator */}
+        <motion.div
+          className="absolute bottom-4 md:bottom-8 left-1/2 -translate-x-1/2"
+          animate={{ y: [0, 12, 0], opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          <div className="w-px h-12 md:h-16 bg-gradient-to-b from-primary/0 via-primary to-primary/0" />
+        </motion.div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-16 md:py-32 relative px-4">
+        <div className="container mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 100 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="max-w-4xl mx-auto text-center space-y-6 md:space-y-8"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="inline-block px-3 md:px-4 py-2 glass-panel rounded-full text-xs md:text-sm mb-4"
+            >
+              <span className="text-gradient-orange">What I Do</span>
+            </motion.div>
+            
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">
+              <AnimatedText stagger className="text-gradient-green glow-text-purple">
+                Building the Future
+              </AnimatedText>
+            </h2>
+            
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              viewport={{ once: true }}
+              className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground leading-relaxed"
+            >
+              Specializing in innovative web solutions that merge stunning design with 
+              powerful AI capabilities. From e-commerce platforms to intelligent content systems.
+            </motion.p>
+          </motion.div>
+        </div>
+
+        {/* Floating particles */}
+        <motion.div
+          style={{ y: y2 }}
+          className="absolute top-20 right-10 md:right-20 w-2 h-2 bg-primary rounded-full blur-sm hidden sm:block"
+        />
+        <motion.div
+          style={{ y: y1 }}
+          className="absolute bottom-20 left-10 md:left-20 w-2 h-2 bg-secondary rounded-full blur-sm hidden sm:block"
+        />
+      </section>
+
+      {/* Projects Section */}
+      <section className="py-16 md:py-32 relative overflow-hidden px-4">
+        <div className="container mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="text-center mb-12 md:mb-20"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="inline-block px-3 md:px-4 py-2 glass-panel rounded-full text-xs md:text-sm mb-4 md:mb-6"
+            >
+              <span className="text-gradient">Selected Work</span>
+            </motion.div>
+            
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">
+              <AnimatedText stagger className="text-gradient glow-text">
+                Featured Projects
+              </AnimatedText>
+            </h2>
+          </motion.div>
+
+          <HorizontalScrollGallery projects={projects} onViewProject={handleViewProject} />
+        </div>
+
+        {/* Background decorative elements */}
+        <motion.div
+          style={{ x: y1 }}
+          className="absolute top-1/2 left-0 w-32 md:w-64 h-32 md:h-64 bg-primary/5 rounded-full blur-3xl"
+        />
+        <motion.div
+          style={{ x: y2 }}
+          className="absolute bottom-1/2 right-0 w-32 md:w-64 h-32 md:h-64 bg-secondary/5 rounded-full blur-3xl"
+        />
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-16 md:py-32 relative px-4">
+        <div className="container mx-auto">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="max-w-4xl mx-auto text-center space-y-6 md:space-y-8"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="inline-block px-3 md:px-4 py-2 glass-panel rounded-full text-xs md:text-sm mb-4"
+            >
+              <span className="text-gradient-orange">Get In Touch</span>
+            </motion.div>
+
+            <motion.h2 
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <AnimatedText stagger className="text-gradient glow-text-purple">
+                Let's Work Together
+              </AnimatedText>
+            </motion.h2>
+            
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              viewport={{ once: true }}
+              className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+            >
+              Ready to bring your vision to life? Let's discuss how we can create something extraordinary.
+            </motion.p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 border-t border-border/10">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="container mx-auto px-4 text-center"
+        >
+          <p className="text-sm text-muted-foreground">
+            Â© 2025 â€” Designed with <span className="text-gradient">precision</span>
+          </p>
+        </motion.div>
+      </footer>
+    </div>
+  );
+};
+
+export default Index;
