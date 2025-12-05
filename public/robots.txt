@@ -12,4 +12,4 @@ Allow: /assets/
 Allow: /favicon.ico
 
 # Sitemap
-Sitemap: https://nasreddine-t.site/sitemap.xml
+Sitemap: https://your-portfolio-site.com/sitemap.xml
